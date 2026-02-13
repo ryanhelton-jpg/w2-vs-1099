@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>W2 vs 1099 Calculator — Compare Salary vs Contract Rate</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .winner { animation: pulse 2s infinite; }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+      50% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+    }
+  </style>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+  <div class="max-w-6xl mx-auto px-4 py-12">
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent">
+        W2 vs 1099 Calculator
+      </h1>
+      <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+        Stop guessing. Compare job offers accurately by factoring in taxes, benefits, and the hidden costs of contracting.
+      </p>
+    </div>
+
+    <!-- How it works -->
+    <div class="bg-gray-800 rounded-xl p-6 mb-10">
+      <h2 class="text-lg font-semibold text-emerald-400 mb-3">⚡ How it works</h2>
+      <div class="grid md:grid-cols-3 gap-4 text-sm text-gray-300">
+        <div class="flex items-start gap-2">
+          <span class="text-emerald-400 font-bold">1.</span>
+          <span>Enter your W2 salary offer and the employer's benefits</span>
+        </div>
+        <div class="flex items-start gap-2">
+          <span class="text-emerald-400 font-bold">2.</span>
+          <span>Enter the 1099 hourly rate and your estimated expenses</span>
+        </div>
+        <div class="flex items-start gap-2">
+          <span class="text-emerald-400 font-bold">3.</span>
+          <span>See the true comparison with self-employment tax baked in</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Calculator Grid -->
+    <div class="grid md:grid-cols-2 gap-8 mb-10">
+      
+      <!-- W2 Column -->
+      <div id="w2-card" class="bg-gray-800 rounded-xl p-6 border-2 border-gray-700 transition-all">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center">
+            <span class="text-2xl">💼</span>
+          </div>
+          <div>
+            <h2 class="text-xl font-bold text-blue-400">W2 Employee</h2>
+            <p class="text-sm text-gray-400">Traditional full-time job</p>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm text-gray-400 mb-1">Annual Salary ($)</label>
+            <input type="number" id="w2-salary" value="150000" 
+                   class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-3 text-lg focus:border-blue-400 focus:outline-none">
+          </div>
+          
+          <div>
+            <label class="block text-sm text-gray-400 mb-1">401k Employer Match (%)</label>
+            <input type="number" id="w2-401k" value="4" step="0.5" min="0" max="10"
+                   class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-3 focus:border-blue-400 focus:outline-none">
+          </div>
+          
+          <div>
+            <label class="block text-sm text-gray-400 mb-1">PTO Days / Year</label>
+            <input type="number" id="w2-pto" value="20" min="0" max="60"
+                   class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-3 focus:border-blue-400 focus:outline-none">
+          </div>
+          
+          <div>
+            <label class="block text-sm text-gray-400 mb-1">Health Insurance (Monthly Cost to You)</label>
+            <input type="number" id="w2-health" value="200" min="0"
+                   class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-3 focus:border-blue-400 focus:outline-none">
+          </div>
+        </div>
+
+        <!-- W2 Results -->
+        <div class="mt-6 pt-6 border-t border-gray-700">
+          <div class="space-y-3">
+            <div class="flex justify-between text-sm">
+              <span class="text-gray-400">FICA Tax (7.65%)</span>
+              <span id="w2-fica" class="text-red-400">-$11,475</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-gray-400">401k Match Value</span>
+              <span id="w2-401k-value" class="text-emerald-400">+$6,000</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-gray-400">PTO Value</span>
+              <span id="w2-pto-value" class="text-emerald-400">+$11,538</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-gray-400">Health Insurance</span>
+              <span id="w2-health-cost" class="text-red-400">-$2,400</span>
+            </div>
+            <div class="flex justify-between pt-3 border-t border-gray-600">
+              <span class="font-semibold">Effective Annual</span>
+              <span id="w2-effective" class="text-xl font-bold text-blue-400">$153,663</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-400">Effective Hourly</span>
+              <span id="w2-hourly" class="font-semibold">$73.88/hr</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1099 Column -->
+      <div id="c1099-card" class="bg-gray-800 rounded-xl p-6 border-2 border-gray-700 transition-all">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-12 h-12 bg-emerald-500/20 rounded-lg flex items-center justify-center">
+            <span class="text-2xl">🚀</span>
+          </div>
+          <div>
+            <h2 class="text-xl font-bold text-emerald-400">1099 Contractor</h2>
+            <p class="text-sm text-gray-400">Independent contractor</p>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm text-gray-400 mb-1">Hourly Rate ($)</label>
+            <input type="number" id="c1099-rate" value="90" 
+                   class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-3 text-lg focus:border-emerald-400 focus:outline-none">
+          </div>
+          
+          <div>
+            <label class="block text-sm text-gray-400 mb-1">Billable Weeks / Year</label>
+            <input type="number" id="c1099-weeks" value="48" min="1" max="52"
+                   class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-3 focus:border-emerald-400 focus:outline-none">
+            <p class="text-xs text-gray-500 mt-1">Account for unpaid gaps, vacations, sick days</p>
+          </div>
+          
+          <div>
+            <label class="block text-sm text-gray-400 mb-1">Hours / Week</label>
+            <input type="number" id="c1099-hours" value="40" min="1" max="80"
+                   class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-3 focus:border-emerald-400 focus:outline-none">
+          </div>
+          
+          <div>
+            <label class="block text-sm text-gray-400 mb-1">Health Insurance (Monthly)</label>
+            <input type="number" id="c1099-health" value="600" min="0"
+                   class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-3 focus:border-emerald-400 focus:outline-none">
+          </div>
+        </div>
+
+        <!-- 1099 Results -->
+        <div class="mt-6 pt-6 border-t border-gray-700">
+          <div class="space-y-3">
+            <div class="flex justify-between text-sm">
+              <span class="text-gray-400">Gross Annual</span>
+              <span id="c1099-gross">$172,800</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-gray-400">Self-Employment Tax (15.3%)</span>
+              <span id="c1099-se-tax" class="text-red-400">-$26,438</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-gray-400">Health Insurance</span>
+              <span id="c1099-health-cost" class="text-red-400">-$7,200</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-gray-400">No 401k Match</span>
+              <span class="text-gray-500">$0</span>
+            </div>
+            <div class="flex justify-between pt-3 border-t border-gray-600">
+              <span class="font-semibold">Effective Annual</span>
+              <span id="c1099-effective" class="text-xl font-bold text-emerald-400">$139,162</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-400">Effective Hourly</span>
+              <span id="c1099-hourly" class="font-semibold">$72.48/hr</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Verdict -->
+    <div id="verdict" class="bg-gray-800 rounded-xl p-8 text-center">
+      <h3 class="text-2xl font-bold mb-4">📊 The Verdict</h3>
+      <div id="verdict-text" class="text-xl mb-4"></div>
+      <div id="verdict-detail" class="text-gray-400"></div>
+    </div>
+
+    <!-- Footnotes -->
+    <div class="mt-10 text-sm text-gray-500 space-y-2">
+      <p><strong>Notes:</strong></p>
+      <ul class="list-disc list-inside space-y-1">
+        <li>Self-employment tax is 15.3% (vs 7.65% employee share for W2)</li>
+        <li>W2 PTO is valued at your daily rate × days</li>
+        <li>401k match is capped at $6,900 for 2024 at typical contribution levels</li>
+        <li>This calculator shows pre-income-tax numbers. State + federal income tax applies to both.</li>
+        <li>1099s can deduct health insurance premiums and other business expenses (not factored here)</li>
+      </ul>
+    </div>
+
+    <!-- Footer -->
+    <div class="mt-16 text-center text-gray-500 text-sm">
+      <p>Built with ⚡ by <a href="https://clawd.bot" class="text-emerald-400 hover:underline">Vibe</a></p>
+    </div>
+  </div>
+
+  <script>
+    // Calculator logic
+    function calculate() {
+      // W2 inputs
+      const w2Salary = parseFloat(document.getElementById('w2-salary').value) || 0;
+      const w2401k = parseFloat(document.getElementById('w2-401k').value) || 0;
+      const w2Pto = parseFloat(document.getElementById('w2-pto').value) || 0;
+      const w2Health = parseFloat(document.getElementById('w2-health').value) || 0;
+
+      // 1099 inputs
+      const c1099Rate = parseFloat(document.getElementById('c1099-rate').value) || 0;
+      const c1099Weeks = parseFloat(document.getElementById('c1099-weeks').value) || 48;
+      const c1099Hours = parseFloat(document.getElementById('c1099-hours').value) || 40;
+      const c1099Health = parseFloat(document.getElementById('c1099-health').value) || 0;
+
+      // W2 calculations
+      const w2Fica = w2Salary * 0.0765; // Employee FICA
+      const w2401kValue = Math.min(w2Salary * (w2401k / 100), 6900); // Capped at typical max
+      const w2DailyRate = w2Salary / 260; // ~260 working days
+      const w2PtoValue = w2Pto * w2DailyRate;
+      const w2HealthCost = w2Health * 12;
+      const w2Effective = w2Salary - w2Fica + w2401kValue + w2PtoValue - w2HealthCost;
+      const w2EffectiveHourly = w2Effective / 2080;
+
+      // 1099 calculations
+      const c1099Gross = c1099Rate * c1099Hours * c1099Weeks;
+      const c1099SeTax = c1099Gross * 0.153; // Self-employment tax
+      const c1099HealthCost = c1099Health * 12;
+      const c1099Effective = c1099Gross - c1099SeTax - c1099HealthCost;
+      const c1099TotalHours = c1099Hours * c1099Weeks;
+      const c1099EffectiveHourly = c1099TotalHours > 0 ? c1099Effective / c1099TotalHours : 0;
+
+      // Update W2 display
+      document.getElementById('w2-fica').textContent = `-$${w2Fica.toLocaleString('en-US', {maximumFractionDigits: 0})}`;
+      document.getElementById('w2-401k-value').textContent = `+$${w2401kValue.toLocaleString('en-US', {maximumFractionDigits: 0})}`;
+      document.getElementById('w2-pto-value').textContent = `+$${w2PtoValue.toLocaleString('en-US', {maximumFractionDigits: 0})}`;
+      document.getElementById('w2-health-cost').textContent = `-$${w2HealthCost.toLocaleString('en-US', {maximumFractionDigits: 0})}`;
+      document.getElementById('w2-effective').textContent = `$${w2Effective.toLocaleString('en-US', {maximumFractionDigits: 0})}`;
+      document.getElementById('w2-hourly').textContent = `$${w2EffectiveHourly.toFixed(2)}/hr`;
+
+      // Update 1099 display
+      document.getElementById('c1099-gross').textContent = `$${c1099Gross.toLocaleString('en-US', {maximumFractionDigits: 0})}`;
+      document.getElementById('c1099-se-tax').textContent = `-$${c1099SeTax.toLocaleString('en-US', {maximumFractionDigits: 0})}`;
+      document.getElementById('c1099-health-cost').textContent = `-$${c1099HealthCost.toLocaleString('en-US', {maximumFractionDigits: 0})}`;
+      document.getElementById('c1099-effective').textContent = `$${c1099Effective.toLocaleString('en-US', {maximumFractionDigits: 0})}`;
+      document.getElementById('c1099-hourly').textContent = `$${c1099EffectiveHourly.toFixed(2)}/hr`;
+
+      // Update verdict
+      const diff = Math.abs(w2Effective - c1099Effective);
+      const diffFormatted = diff.toLocaleString('en-US', {maximumFractionDigits: 0});
+      const hourlyDiff = Math.abs(w2EffectiveHourly - c1099EffectiveHourly).toFixed(2);
+
+      // Update card borders
+      const w2Card = document.getElementById('w2-card');
+      const c1099Card = document.getElementById('c1099-card');
+      w2Card.classList.remove('border-emerald-500', 'winner');
+      c1099Card.classList.remove('border-emerald-500', 'winner');
+
+      if (w2Effective > c1099Effective) {
+        document.getElementById('verdict-text').innerHTML = 
+          `<span class="text-blue-400">W2 wins</span> by <span class="text-emerald-400">$${diffFormatted}/year</span>`;
+        document.getElementById('verdict-detail').textContent = 
+          `That's $${hourlyDiff}/hr more in effective compensation. The benefits package makes up for the lower base.`;
+        w2Card.classList.add('border-emerald-500', 'winner');
+      } else if (c1099Effective > w2Effective) {
+        document.getElementById('verdict-text').innerHTML = 
+          `<span class="text-emerald-400">1099 wins</span> by <span class="text-emerald-400">$${diffFormatted}/year</span>`;
+        document.getElementById('verdict-detail').textContent = 
+          `That's $${hourlyDiff}/hr more in effective compensation. The higher rate overcomes the tax burden.`;
+        c1099Card.classList.add('border-emerald-500', 'winner');
+      } else {
+        document.getElementById('verdict-text').innerHTML = `<span class="text-yellow-400">It's a tie!</span>`;
+        document.getElementById('verdict-detail').textContent = `Both options are effectively equal. Consider other factors like job security and flexibility.`;
+      }
+    }
+
+    // Attach event listeners
+    document.querySelectorAll('input').forEach(input => {
+      input.addEventListener('input', calculate);
+    });
+
+    // Initial calculation
+    calculate();
+  </script>
+</body>
+</html>
